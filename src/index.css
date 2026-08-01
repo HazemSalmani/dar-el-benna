@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by [data-theme="dark"] on <html> (set by AppContext). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------ */
+/*  Semantic color tokens — switch with the theme                      */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme='light'] {
+  --bg: #f7f3ea;
+  --bg-elevated: #fffdf7;
+  --surface: #fffdf8;
+  --surface-2: #f2ecde;
+  --border: #e4dccb;
+  --border-strong: #d3c8b0;
+  --ink: #23241c;
+  --ink-soft: #55564a;
+  --ink-muted: #8a8a7a;
+  --gold: #a97e33;
+  --gold-bright: #b8893f;
+  --gold-soft: #d9be86;
+  --green: #33503f;
+  --green-soft: #4a6a55;
+  --overlay: rgba(24, 24, 18, 0.55);
+  --shadow-color: 30 28 18;
+}
+
+[data-theme='dark'] {
+  --bg: #121309;
+  --bg-elevated: #16170f;
+  --surface: #1a1c12;
+  --surface-2: #212317;
+  --border: #2c2e20;
+  --border-strong: #3a3d2a;
+  --ink: #f4efe2;
+  --ink-soft: #c7c2b1;
+  --ink-muted: #8f8b78;
+  --gold: #d9b56a;
+  --gold-bright: #e9c987;
+  --gold-soft: #b8964f;
+  --green: #7ba488;
+  --green-soft: #5f8a6d;
+  --overlay: rgba(6, 7, 4, 0.72);
+  --shadow-color: 0 0 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tailwind theme — map utilities to the semantic tokens              */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-soft: var(--gold-soft);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-display: 'Cinzel', ui-serif, Georgia, serif;
+  --font-arabic: 'Amiri', 'Cormorant Garamond', serif;
+
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.04),
+    0 8px 24px -12px rgb(var(--shadow-color) / 0.14);
+  --shadow-lift: 0 2px 6px rgb(var(--shadow-color) / 0.06),
+    0 24px 48px -20px rgb(var(--shadow-color) / 0.28);
+  --shadow-gold: 0 12px 40px -16px rgb(200 150 60 / 0.35);
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Warm ambient backdrop that adapts to the theme. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 15% -10%, rgb(200 150 60 / 0.10), transparent 60%),
+      radial-gradient(50rem 40rem at 100% 0%, rgb(80 120 90 / 0.08), transparent 55%);
+  }
+
+  :is(h1, h2, h3, h4) {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  [dir='rtl'] :is(h1, h2, h3, h4),
+  [lang='ar'] :is(h1, h2, h3) {
+    font-family: var(--font-arabic);
+    letter-spacing: normal;
+  }
+
+  ::selection {
+    background: var(--gold-soft);
+    color: #1a1c12;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Refined scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable component utilities                                       */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .glass {
+    background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+    backdrop-filter: saturate(140%) blur(16px);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(120deg, var(--gold-bright), var(--gold-soft), var(--gold-bright));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--gold);
+  }
+  [lang='ar'] .eyebrow {
+    font-family: var(--font-arabic);
+    letter-spacing: 0.1em;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  }
+
+  .card-hover {
+    transition:
+      transform 0.5s var(--ease-lux),
+      box-shadow 0.5s var(--ease-lux),
+      border-color 0.5s var(--ease-lux);
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--border-strong);
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--ink) 8%, transparent),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Utility to hide scrollbar on the chip nav while keeping scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
